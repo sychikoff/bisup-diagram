@@ -1,0 +1,293 @@
+{
+  "process": "Выдача материалов со склада",
+  "steps": [
+    {
+      "id": "s1",
+      "name": "Регистрация заявки"
+    },
+    {
+      "id": "s2",
+      "name": "Проверка наличия материалов"
+    },
+    {
+      "id": "s3",
+      "name": "Резервирование материалов"
+    },
+    {
+      "id": "s4",
+      "name": "Подготовка задания на отбор"
+    },
+    {
+      "id": "s5",
+      "name": "Подбор и выдача материалов",
+      "manual": true
+    },
+    {
+      "id": "s6",
+      "name": "Оформление накладной"
+    },
+    {
+      "id": "s7",
+      "name": "Отражение расхода в учёте"
+    }
+  ],
+  "applications": [
+    {
+      "id": "portal",
+      "name": "Портал снабжения",
+      "children": [
+        {
+          "id": "portal1",
+          "name": "Заявки на материалы"
+        },
+        {
+          "id": "portal2",
+          "name": "Остатки склада"
+        }
+      ]
+    },
+    {
+      "id": "warehouse",
+      "name": "Складская система",
+      "children": [
+        {
+          "id": "warehouse1",
+          "name": "Резервирование"
+        },
+        {
+          "id": "warehouse2",
+          "name": "Задания на отбор"
+        }
+      ]
+    },
+    {
+      "id": "erp",
+      "name": "Учётная система",
+      "children": [
+        {
+          "id": "erp1",
+          "name": "Накладные"
+        },
+        {
+          "id": "erp2",
+          "name": "Учёт затрат"
+        }
+      ]
+    }
+  ],
+  "application_services": [
+    {
+      "id": "apply",
+      "name": "Сервис приёма заявок",
+      "providers": [
+        "portal"
+      ],
+      "consumers": [
+        "s1"
+      ]
+    },
+    {
+      "id": "stock",
+      "name": "Сервис проверки остатков",
+      "providers": [
+        "portal"
+      ],
+      "consumers": [
+        "s2"
+      ]
+    },
+    {
+      "id": "reserve",
+      "name": "Сервис резервирования материалов",
+      "providers": [
+        "warehouse"
+      ],
+      "consumers": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "issue",
+      "name": "Сервис учёта выдачи",
+      "providers": [
+        "erp"
+      ],
+      "consumers": [
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "technology_services": [
+    {
+      "id": "web",
+      "name": "Сервис доступа к порталу",
+      "providers": [
+        "pc"
+      ],
+      "consumers": [
+        "portal"
+      ]
+    },
+    {
+      "id": "run",
+      "name": "Сервис выполнения приложений",
+      "providers": [
+        "server"
+      ],
+      "consumers": [
+        "portal",
+        "warehouse"
+      ]
+    },
+    {
+      "id": "store",
+      "name": "Сервис хранения данных",
+      "providers": [
+        "db"
+      ],
+      "consumers": [
+        "warehouse",
+        "erp"
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "pc",
+      "name": "Рабочая станция кладовщика",
+      "children": [
+        {
+          "id": "os",
+          "name": "Windows 11",
+          "type": "SystemSoftware",
+          "children": [
+            {
+              "id": "browser",
+              "name": "Браузер Firefox",
+              "type": "Artifact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "name": "Сервер приложений",
+      "children": [
+        {
+          "id": "linux",
+          "name": "Debian 12",
+          "type": "SystemSoftware",
+          "children": [
+            {
+              "id": "portal_app",
+              "name": "ПО портала снабжения",
+              "type": "Artifact"
+            },
+            {
+              "id": "wms_app",
+              "name": "ПО складской системы",
+              "type": "Artifact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "name": "Сервер баз данных",
+      "children": [
+        {
+          "id": "osdb",
+          "name": "Debian 12",
+          "type": "SystemSoftware",
+          "children": [
+            {
+              "id": "postgres",
+              "name": "PostgreSQL 16",
+              "type": "SystemSoftware",
+              "children": [
+                {
+                  "id": "wms_db",
+                  "name": "БД складской системы",
+                  "type": "Artifact"
+                },
+                {
+                  "id": "erp_db",
+                  "name": "БД учётной системы",
+                  "type": "Artifact"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "network": [
+    {
+      "id": "lan",
+      "name": "Локальная сеть",
+      "type": "CommunicationNetwork",
+      "children": [
+        {
+          "id": "switch",
+          "name": "Коммутатор",
+          "type": "Device"
+        }
+      ]
+    },
+    {
+      "id": "firewall",
+      "name": "Межсетевой экран",
+      "type": "Node"
+    },
+    {
+      "id": "port",
+      "name": "Порт WAN",
+      "type": "TechnologyInterface"
+    },
+    {
+      "id": "router",
+      "name": "Маршрутизатор",
+      "type": "Device"
+    },
+    {
+      "id": "internet",
+      "name": "Интернет",
+      "type": "CommunicationNetwork"
+    }
+  ],
+  "links": [
+    [
+      "pc",
+      "lan"
+    ],
+    [
+      "server",
+      "lan"
+    ],
+    [
+      "db",
+      "lan"
+    ],
+    [
+      "lan",
+      "firewall"
+    ],
+    [
+      "firewall",
+      "port"
+    ],
+    [
+      "port",
+      "router"
+    ],
+    [
+      "router",
+      "internet"
+    ]
+  ]
+}

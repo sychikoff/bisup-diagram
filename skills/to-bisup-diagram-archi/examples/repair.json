@@ -1,0 +1,305 @@
+{
+  "process": "Обработка заявок на ремонт оборудования",
+  "steps": [
+    {
+      "id": "s1",
+      "name": "Регистрация заявки"
+    },
+    {
+      "id": "s2",
+      "name": "Проверка данных об оборудовании"
+    },
+    {
+      "id": "s3",
+      "name": "Назначение исполнителя"
+    },
+    {
+      "id": "s4",
+      "name": "Подготовка наряда"
+    },
+    {
+      "id": "s5",
+      "name": "Выполнение ремонта",
+      "manual": true
+    },
+    {
+      "id": "s6",
+      "name": "Контроль результата"
+    },
+    {
+      "id": "s7",
+      "name": "Закрытие заявки"
+    }
+  ],
+  "applications": [
+    {
+      "id": "portal",
+      "name": "Портал заявок",
+      "children": [
+        {
+          "id": "form",
+          "name": "Регистрация обращений"
+        },
+        {
+          "id": "catalog",
+          "name": "Карточки оборудования"
+        }
+      ]
+    },
+    {
+      "id": "repairs",
+      "name": "Система ТОиР",
+      "children": [
+        {
+          "id": "plan",
+          "name": "Планирование работ"
+        },
+        {
+          "id": "orders",
+          "name": "Управление нарядами"
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "name": "Журнал приёмки",
+      "children": [
+        {
+          "id": "check",
+          "name": "Контроль качества"
+        },
+        {
+          "id": "acts",
+          "name": "Акты приёмки"
+        }
+      ]
+    }
+  ],
+  "application_services": [
+    {
+      "id": "register",
+      "name": "Сервис регистрации заявок",
+      "providers": [
+        "portal"
+      ],
+      "consumers": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "planning",
+      "name": "Сервис планирования ремонта",
+      "providers": [
+        "repairs"
+      ],
+      "consumers": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "accept",
+      "name": "Сервис приёмки работ",
+      "providers": [
+        "control"
+      ],
+      "consumers": [
+        "s6"
+      ]
+    },
+    {
+      "id": "close",
+      "name": "Сервис закрытия заявок",
+      "providers": [
+        "control",
+        "repairs"
+      ],
+      "consumers": [
+        "s7"
+      ]
+    }
+  ],
+  "technology_services": [
+    {
+      "id": "access",
+      "name": "Сервис доступа к приложениям",
+      "providers": [
+        "pc"
+      ],
+      "consumers": [
+        "portal"
+      ]
+    },
+    {
+      "id": "run",
+      "name": "Сервис выполнения приложений",
+      "providers": [
+        "server"
+      ],
+      "consumers": [
+        "portal",
+        "repairs",
+        "control"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Сервис хранения данных",
+      "providers": [
+        "db"
+      ],
+      "consumers": [
+        "repairs",
+        "control"
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "pc",
+      "name": "Рабочая станция диспетчера",
+      "children": [
+        {
+          "id": "os",
+          "name": "Windows 11",
+          "type": "SystemSoftware",
+          "children": [
+            {
+              "id": "web",
+              "name": "Браузер Firefox",
+              "type": "Artifact"
+            },
+            {
+              "id": "client",
+              "name": "Клиент ТОиР",
+              "type": "Artifact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "name": "Сервер приложений",
+      "children": [
+        {
+          "id": "linux",
+          "name": "Debian 12",
+          "type": "SystemSoftware",
+          "children": [
+            {
+              "id": "app1",
+              "name": "ПО портала заявок",
+              "type": "Artifact"
+            },
+            {
+              "id": "app2",
+              "name": "ПО системы ТОиР",
+              "type": "Artifact"
+            },
+            {
+              "id": "app3",
+              "name": "ПО журнала приёмки",
+              "type": "Artifact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "name": "Сервер баз данных",
+      "children": [
+        {
+          "id": "osdb",
+          "name": "Debian 12",
+          "type": "SystemSoftware",
+          "children": [
+            {
+              "id": "postgres",
+              "name": "PostgreSQL 16",
+              "type": "SystemSoftware",
+              "children": [
+                {
+                  "id": "db1",
+                  "name": "БД системы ТОиР",
+                  "type": "Artifact"
+                },
+                {
+                  "id": "db2",
+                  "name": "БД журнала приёмки",
+                  "type": "Artifact"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "network": [
+    {
+      "id": "lan",
+      "name": "Локальная сеть",
+      "type": "CommunicationNetwork",
+      "children": [
+        {
+          "id": "switch",
+          "name": "Коммутатор",
+          "type": "Device"
+        }
+      ]
+    },
+    {
+      "id": "firewall",
+      "name": "Межсетевой экран",
+      "type": "Node"
+    },
+    {
+      "id": "port",
+      "name": "Порт WAN",
+      "type": "TechnologyInterface"
+    },
+    {
+      "id": "router",
+      "name": "Маршрутизатор",
+      "type": "Device"
+    },
+    {
+      "id": "internet",
+      "name": "Интернет",
+      "type": "CommunicationNetwork"
+    }
+  ],
+  "links": [
+    [
+      "pc",
+      "lan"
+    ],
+    [
+      "server",
+      "lan"
+    ],
+    [
+      "db",
+      "lan"
+    ],
+    [
+      "lan",
+      "firewall"
+    ],
+    [
+      "firewall",
+      "port"
+    ],
+    [
+      "port",
+      "router"
+    ],
+    [
+      "router",
+      "internet"
+    ]
+  ]
+}

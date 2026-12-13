@@ -1,0 +1,16 @@
+{
+  "elements": 42,
+  "relationships": 54,
+  "visible_lines": 31,
+  "crossings": [],
+  "errors": [],
+  "warnings": [],
+  "source_checked": true,
+  "status": "accepted",
+  "pixels": {
+    "fills": 45,
+    "terminals": 31,
+    "png_sha256": "203892a9d502400d63298a9e5379ce722804544d6bbd61b18e3b3197059d2806"
+  },
+  "xml_sha256": "071c2514b6e6938ab702b82065116dcf58be925df2aa1948b97a4d0747c06e6c"
+}

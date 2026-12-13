@@ -1,0 +1,4 @@
+interface:
+  display_name: "БИСУП • ArchiMate"
+  short_description: "Собрать и проверить трёхслойную модель в Archi"
+  default_prompt: "Используй $to-bisup-diagram-archi для создания модели .archimate по описанию процесса, ПО и оборудования."
